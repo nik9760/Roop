@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Roop 🌹</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 15px;
+        }
+        
+        header {
+            margin-bottom: 25px;
+            animation: fadeIn 1.5s ease-out;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(to right, #ff5e9a, #ffb3c8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(255, 94, 154, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            color: #e6e6ff;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .phase-indicator {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #d8bfd8;
+        }
+        
+        .phase-indicator i {
+            color: #ff5e9a;
+            margin: 0 5px;
+        }
+        
+        .flower-container {
+            position: relative;
+            height: 350px;
+            width: 100%;
+            margin: 20px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .flower {
+            position: relative;
+            width: 200px;
+            height: 320px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            z-index: 10;
+        }
+        
+        .flower:hover, .flower:active {
+            transform: scale(1.03);
+        }
+        
+        .stem {
+            position: absolute;
+            width: 10px;
+            height: 200px;
+            background: linear-gradient(to bottom, #2e8b57, #3cb371, #2e8b57);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(46, 139, 87, 0.3);
+        }
+        
+        .leaves {
+            position: absolute;
+            width: 30px;
+            height: 50px;
+            background: linear-gradient(to right, #3cb371, #4cd964);
+            border-radius: 50%;
+            bottom: 70px;
+            left: 30px;
+            transform: rotate(-30deg);
+            z-index: 1;
+        }
+        
+        .leaves.right {
+            left: auto;
+            right: 30px;
+            transform: rotate(30deg) scaleX(-1);
+        }
+        
+        .blossom {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+        }
+        
+        .petal {
+            position: absolute;
+            width: 60px;
+            height: 85px;
+            background: linear-gradient(to bottom, #ff2e63, #ff8fa3, #ff2e63);
+            border-radius: 50%;
+            transform-origin: bottom center;
+            box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.2);
+            transition: all 0.5s;
+        }
+        
+        .petal:nth-child(1) { transform: rotate(0deg) translateY(-45px); }
+        .petal:nth-child(2) { transform: rotate(45deg) translateY(-45px); background: linear-gradient(to bottom, #ff4d7d, #ffa6ba); }
+        .petal:nth-child(3) { transform: rotate(90deg) translateY(-45px); }
+        .petal:nth-child(4) { transform: rotate(135deg) translateY(-45px); background: linear-gradient(to bottom, #ff4d7d, #ffa6ba); }
+        .petal:nth-child(5) { transform: rotate(180deg) translateY(-45px); }
+        .petal:nth-child(6) { transform: rotate(225deg) translateY(-45px); background: linear-gradient(to bottom, #ff4d7d, #ffa6ba); }
+        .petal:nth-child(7) { transform: rotate(270deg) translateY(-45px); }
+        .petal:nth-child(8) { transform: rotate(315deg) translateY(-45px); background: linear-gradient(to bottom, #ff4d7d, #ffa6ba); }
+        
+        .center {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, #ffcc00, #ff9900);
+            border-radius: 50%;
+            z-index: 3;
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.5);
+            animation: glow 2s infinite alternate;
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+            z-index: 4;
+        }
+        
+        .instructions {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 25px 0;
+            font-size: 1rem;
+            color: #d8bfd8;
+            line-height: 1.5;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .instructions i {
+            color: #ff8fa3;
+            margin-right: 8px;
+        }
+        
+        .message-box {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 25px 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: none;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .message-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #ffb3c8;
+        }
+        
+        .message-content {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #f0e6ff;
+        }
+        
+        .message-content .highlight {
+            background: rgba(255, 94, 154, 0.2);
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 3px solid #ff5e9a;
+        }
+        
+        .close-btn {
+            background: linear-gradient(to right, #ff5e9a, #ff2e63);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        
+        .close-btn:hover, .close-btn:active {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(255, 94, 154, 0.4);
+        }
+        
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ff5e9a;
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            color: #b19cd9;
+            font-size: 0.9rem;
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes glow {
+            0% { box-shadow: 0 0 15px rgba(255, 204, 0, 0.5); }
+            100% { box-shadow: 0 0 25px rgba(255, 204, 0, 0.8); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        
+        @keyframes petalFall {
+            0% { transform: rotate(var(--r)) translateY(0); opacity: 1; }
+            100% { transform: rotate(var(--r)) translateY(200px) rotate(180deg); opacity: 0; }
+        }
+        
+        .float {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        /* Touch-friendly adjustments */
+        button, .flower {
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        @media (max-width: 400px) {
+            h1 { font-size: 1.8rem; }
+            .subtitle { font-size: 1rem; }
+            .flower-container { height: 300px; }
+            .flower { width: 170px; height: 280px; }
+            .petal { width: 50px; height: 70px; }
+        }
+        
+        @media (min-width: 768px) {
+            .container { max-width: 450px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>For Roop 🌹</h1>
+            <p class="subtitle">A Rose to brighten your day. Just like our conversations, this flower brings a smile.</p>
+            
+            <div class="phase-indicator">
+                <i class="fas fa-comment-dots"></i> Happy Rose Day  <i class="fas fa-seedling"></i>
+            </div>
+        </header>
+        
+        <div class="instructions">
+            <p><i class="fas fa-hand-point-up"></i> Touch the rose </p>
+            <p><i class="fas fa-heart"></i> For surprie </p>
+        </div>
+        
+        <div class="flower-container">
+            <div class="hearts-container" id="hearts-container"></div>
+            
+            <div class="flower float" id="main-flower">
+                <div class="stem"></div>
+                <div class="leaves"></div>
+                <div class="leaves right"></div>
+                
+                <div class="blossom">
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="center"></div>
+                    
+                    <!-- Sparkles -->
+                    <div class="sparkle" style="top: 10px; left: 30px;"></div>
+                    <div class="sparkle" style="top: 20px; right: 25px;"></div>
+                    <div class="sparkle" style="bottom: 15px; left: 20px;"></div>
+                    <div class="sparkle" style="bottom: 25px; right: 15px;"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="message-box" id="message-box">
+            <h3>Hello Roop! 👋</h3>
+            
+            <div class="message-content">
+                <p>I wanted to share something nice with you today. Just like this Rose, I hope it brings a little brightness to your day.</p>
+                
+                <div class="highlight">
+                    "I really enjoy our conversations. They're interesting, fun, and always something I look forward to."
+                </div>
+                
+               
+                
+                <p>I really enjoy talking with you, and I’d love for us to keep getting to know each other more.</p>
+                
+                <div class="highlight">
+                    "Wishing you a beautiful day ahead. Hope this little flower makes you smile! 😊"
+                </div>
+            </div>
+            
+            <button class="close-btn" id="close-btn">
+                <i class="fas fa-smile"></i> Thanks for the rose!
+            </button>
+        </div>
+        
+        <div class="footer">
+            <p> • Enjoy your day! ✨</p>
+            <p style="margin-top: 10px; font-size: 0.8rem; opacity: 0.7;">Touch the rose when you're ready</p>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const mainFlower = document.getElementById('main-flower');
+        const messageBox = document.getElementById('message-box');
+        const closeBtn = document.getElementById('close-btn');
+        const heartsContainer = document.getElementById('hearts-container');
+        const petals = document.querySelectorAll('.petal');
+        const sparkles = document.querySelectorAll('.sparkle');
+        
+        // Variables
+        let messageRevealed = false;
+        let touchStartY = 0;
+        
+        // Make sparkles twinkle
+        sparkles.forEach((sparkle, index) => {
+            sparkle.style.animation = `sparkle ${2 + index * 0.5}s infinite ${index * 0.3}s`;
+        });
+        
+        // Flower click/touch event
+        mainFlower.addEventListener('click', revealMessage);
+        mainFlower.addEventListener('touchstart', function(e) {
+            touchStartY = e.touches[0].clientY;
+        });
+        
+        mainFlower.addEventListener('touchend', function(e) {
+            const touchEndY = e.changedTouches[0].clientY;
+            // Only trigger if it's a tap (not a swipe)
+            if (Math.abs(touchEndY - touchStartY) < 10) {
+                revealMessage();
+            }
+        });
+        
+        // Function to reveal message
+        function revealMessage() {
+            if (messageRevealed) return;
+            
+            messageRevealed = true;
+            
+            // 1. Create petal animation
+            petals.forEach((petal, index) => {
+                const rotation = index * 45;
+                petal.style.setProperty('--r', `${rotation}deg`);
+                petal.style.animation = `petalFall 1.5s ${index * 0.1}s forwards`;
+            });
+            
+            // 2. Create gentle heart effect (not romantic, just friendly)
+            createFriendlyHearts(15);
+            
+            // 3. Make the stem and center fade a bit
+            setTimeout(() => {
+                document.querySelector('.stem').style.opacity = '0.7';
+                document.querySelector('.center').style.opacity = '0.7';
+            }, 800);
+            
+            // 4. Show message after delay
+            setTimeout(() => {
+                messageBox.style.display = 'block';
+                document.querySelector('.instructions').style.display = 'none';
+                
+                // Add more subtle hearts
+                createFriendlyHearts(10);
+            }, 1500);
+            
+            // 5. Create floating hearts occasionally
+            setInterval(() => {
+                if (messageRevealed) createFriendlyHearts(2);
+            }, 4000);
+        }
+        
+        // Close button event
+        closeBtn.addEventListener('click', function() {
+            // Create a final gentle effect
+            createFriendlyHearts(8);
+            
+            // Hide message with fade out
+            messageBox.style.opacity = '0';
+            setTimeout(() => {
+                messageBox.style.display = 'none';
+                messageBox.style.opacity = '1';
+                
+                // Update footer message
+                document.querySelector('.footer p:last-child').textContent = "Hope you liked it! Have a great day! 🌟";
+                document.querySelector('.footer p:last-child').style.color = "#ffb3c8";
+                
+            }, 300);
+        });
+        
+        // Function to create friendly hearts (not romantic)
+        function createFriendlyHearts(count) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    
+                    // Use flower or star emojis instead of hearts for friendly vibe
+                    const symbols = ['🌸', '🌺', '🌼', '✨', '⭐', '🌟', '💫'];
+                    heart.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+                    
+                    // Random properties
+                    const size = Math.random() * 20 + 15;
+                    const startX = Math.random() * window.innerWidth;
+                    const startY = window.innerHeight + 20;
+                    const endX = startX + (Math.random() * 60 - 30);
+                    const endY = -50;
+                    const duration = Math.random() * 4 + 3;
+                    const delay = Math.random() * 0.5;
+                    
+                    // Set styles - softer colors for friendly vibe
+                    heart.style.left = `${startX}px`;
+                    heart.style.top = `${startY}px`;
+                    heart.style.fontSize = `${size}px`;
+                    heart.style.opacity = '0.8';
+                    
+                    // Friendly colors
+                    const colors = ['#ff8fa3', '#a6d0ff', '#b5e8b5', '#ffd6a6'];
+                    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    // Add to container
+                    heartsContainer.appendChild(heart);
+                    
+                    // Animate
+                    heart.animate([
+                        { transform: 'translate(0, 0) rotate(0deg)', opacity: 0.8 },
+                        { transform: `translate(${endX - startX}px, ${endY - startY}px) rotate(${Math.random() * 90}deg)`, opacity: 0 }
+                    ], {
+                        duration: duration * 1000,
+                        delay: delay * 1000,
+                        easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+                    });
+                    
+                    // Remove after animation
+                    setTimeout(() => {
+                        if (heart.parentNode) {
+                            heart.parentNode.removeChild(heart);
+                        }
+                    }, (duration + delay) * 1000);
+                    
+                }, i * 100);
+            }
+        }
+        
+        // Add some initial floating symbols when page loads
+        window.addEventListener('load', () => {
+            // Wait a moment then create initial effect
+            setTimeout(() => createFriendlyHearts(5), 1000);
+            
+            // Make flower pulse gently
+            setInterval(() => {
+                if (!messageRevealed) {
+                    mainFlower.classList.remove('float');
+                    void mainFlower.offsetWidth; // Trigger reflow
+                    mainFlower.classList.add('float');
+                }
+            }, 8000);
+        });
+        
+        // Add keyboard shortcut (Space or Enter to reveal)
+        document.addEventListener('keydown', (e) => {
+            if ((e.key === ' ' || e.key === 'Enter') && !messageRevealed) {
+                revealMessage();
+            }
+        });
+        
+        // Handle mobile vibration (optional, subtle)
+        if ("vibrate" in navigator) {
+            mainFlower.addEventListener('touchstart', function() {
+                if (!messageRevealed) {
+                    navigator.vibrate(10); // Very subtle tap feedback
+                }
+            });
+        }
+    </script>
+</body>
+</html>
